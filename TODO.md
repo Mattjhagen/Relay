@@ -18,10 +18,15 @@
 - [ ] Stripe subscription for recurring email billing
 
 ### "Build It For Me" Service (purepulse.one integration)
-- [ ] Add a "Done For You" upsell card in the vibecodes dashboard and/or pricing page
-      linking to purepulse.one service tiers — users who don't want to DIY book Matt directly
-- [ ] Pull pricing from purepulse.one/home.html into a vibecodes landing section
-- [ ] Consider a contact/booking form that routes to the purepulse.one workflow
+- vibecodes.space = DIY path. PurePulse = done-for-you path. Same customer, two price points.
+- PurePulse pricing: $150 deposit + 12-month plan:
+    Starter $20/mo · Growth $50/mo · Premium $75/mo · Business $100/mo
+- [ ] Add "Want it built for you?" upsell card in the vibecodes builder — trigger when users
+      hit friction (e.g. spend >5 min without publishing, or click away from editor)
+- [ ] Add upsell to vibecodes /pricing page below the DIY tiers with PurePulse plan cards
+      and a "Book a Consultation" CTA → links to purepulse.one booking flow
+- [ ] Track builder abandonment → surface done-for-you offer in follow-up email
+- [ ] Consider referral flow: vibecodes captures lead info → routes to PurePulse calendar
 
 
 
