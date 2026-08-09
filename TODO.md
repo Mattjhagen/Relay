@@ -1,5 +1,30 @@
 # TODO — Relay Platform Improvements
 
+## vibeCodes Monetization (vibecodes.space)
+
+### Domain Reselling
+- [ ] Pick registrar: **Dynadot** (client already written in `src/lib/dynadot.ts`, never run)
+      vs. Namecheap Reseller. Dynadot recommended — code exists, wholesale ~$8–10/yr, sell $14–20/yr.
+- [ ] Set `DYNADOT_API_KEY` in Vercel env vars; leave `DYNADOT_ENV` unset to default to sandbox first.
+- [ ] Wire domain search + availability check UI in the dashboard
+- [ ] Build checkout flow: domain search → Stripe → Dynadot register API → Vercel auto-attach + TLS
+- [ ] Auto-configure DNS on purchase (A record + CNAME pointing to Vercel)
+
+### Business Email Reselling
+- [ ] Sign up for **Titan Email** reseller program (partner.titan.email) — built for domain resellers,
+      partner API, ~$1/mailbox/mo wholesale, sell at $3–6/mo recurring commission
+- [ ] Build email add-on UI: offer after domain purchase, choose mailbox count
+- [ ] Wire Titan API: provision mailbox → auto-set MX/SPF/DKIM records on the domain
+- [ ] Stripe subscription for recurring email billing
+
+### "Build It For Me" Service (purepulse.one integration)
+- [ ] Add a "Done For You" upsell card in the vibecodes dashboard and/or pricing page
+      linking to purepulse.one service tiers — users who don't want to DIY book Matt directly
+- [ ] Pull pricing from purepulse.one/home.html into a vibecodes landing section
+- [ ] Consider a contact/booking form that routes to the purepulse.one workflow
+
+
+
 ## High Priority
 - [x] **vibecodes.space — DNS verified**: Network Solutions → Vercel, all three domains show
       Valid Configuration in Vercel dashboard (`*.vibecodes.space`, `vibecodes.space`, `vibe-codes-space.vercel.app`)
