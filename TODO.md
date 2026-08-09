@@ -1,6 +1,13 @@
 # TODO — Relay Platform Improvements
 
 ## High Priority
+- [ ] **vibecodes.space — fix DNS redirect loop**: domain is routed Cloudflare → fly.io and 301-loops.
+      App is on Vercel (`vibe-codes-space.vercel.app`). Fix: point `vibecodes.space` + `www` CNAME
+      to Vercel, remove the fly.io redirect rule in Cloudflare.
+- [ ] **vibecodes.space — apply 6 Supabase migrations then redeploy on Vercel**: editor, publishing,
+      custom domains and admin are all built but no tables exist in the live DB. Apply in filename
+      order (`supabase/migrations/20260801*.sql`), then trigger a Vercel redeploy so the new code
+      actually reaches users. Current live deployment predates all of step 2–8.
 - [ ] Set up `ide.relayapp.pro` custom domain in Cloudflare to serve the web IDE directly
 - [ ] Consolidate archon-ios docs + archon-ide into the Relay repo (single repo strategy)
 - [ ] Make File/Edit/View/Help dropdown menus fully functional (new project, undo, toggle panels, keyboard shortcuts)
