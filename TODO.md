@@ -1,6 +1,11 @@
 # TODO — Relay Platform Improvements
 
 ## High Priority
+- [x] **vibecodes.space — DNS verified**: Network Solutions → Vercel, all three domains show
+      Valid Configuration in Vercel dashboard (`*.vibecodes.space`, `vibecodes.space`, `vibe-codes-space.vercel.app`)
+- [x] **vibecodes.space — 6 Supabase migrations applied, env vars set, redeployed**: editor,
+      publishing, custom domains and admin are live. Env vars set: `SUPABASE_SERVICE_ROLE_KEY`,
+      `VERCEL_TOKEN`, `CUSTOM_DOMAIN_CNAME_TARGET`, `CUSTOM_DOMAIN_A_RECORDS`.
 - [ ] Set up `ide.relayapp.pro` custom domain in Cloudflare to serve the web IDE directly
 - [ ] Consolidate archon-ios docs + archon-ide into the Relay repo (single repo strategy)
 - [ ] Make File/Edit/View/Help dropdown menus fully functional (new project, undo, toggle panels, keyboard shortcuts)
