@@ -1,9 +1,11 @@
 # TODO — Relay Platform Improvements
 
 ## High Priority
-- [ ] **vibecodes.space — fix DNS redirect loop**: domain is routed Cloudflare → fly.io and 301-loops.
-      App is on Vercel (`vibe-codes-space.vercel.app`). Fix: point `vibecodes.space` + `www` CNAME
-      to Vercel, remove the fly.io redirect rule in Cloudflare.
+- [ ] **vibecodes.space — verify DNS in Network Solutions points to Vercel**: DNS is managed by
+      Network Solutions (not Cloudflare). Confirm `vibecodes.space` apex A record → `76.76.21.21`
+      and `www` CNAME → `cname.vercel-dns.com`. Also confirm the domain is added/verified inside
+      the Vercel project dashboard so Vercel issues the TLS cert — without that step the domain
+      resolves but serves nothing or redirects.
 - [ ] **vibecodes.space — apply 6 Supabase migrations then redeploy on Vercel**: editor, publishing,
       custom domains and admin are all built but no tables exist in the live DB. Apply in filename
       order (`supabase/migrations/20260801*.sql`), then trigger a Vercel redeploy so the new code
