@@ -1,5 +1,35 @@
 # TODO — Relay Platform Improvements
 
+## vibeCodes Monetization (vibecodes.space)
+
+### Domain Reselling
+- [ ] Pick registrar: **Dynadot** (client already written in `src/lib/dynadot.ts`, never run)
+      vs. Namecheap Reseller. Dynadot recommended — code exists, wholesale ~$8–10/yr, sell $14–20/yr.
+- [ ] Set `DYNADOT_API_KEY` in Vercel env vars; leave `DYNADOT_ENV` unset to default to sandbox first.
+- [ ] Wire domain search + availability check UI in the dashboard
+- [ ] Build checkout flow: domain search → Stripe → Dynadot register API → Vercel auto-attach + TLS
+- [ ] Auto-configure DNS on purchase (A record + CNAME pointing to Vercel)
+
+### Business Email Reselling
+- [ ] Sign up for **Titan Email** reseller program (partner.titan.email) — built for domain resellers,
+      partner API, ~$1/mailbox/mo wholesale, sell at $3–6/mo recurring commission
+- [ ] Build email add-on UI: offer after domain purchase, choose mailbox count
+- [ ] Wire Titan API: provision mailbox → auto-set MX/SPF/DKIM records on the domain
+- [ ] Stripe subscription for recurring email billing
+
+### "Build It For Me" Service (purepulse.one integration)
+- vibecodes.space = DIY path. PurePulse = done-for-you path. Same customer, two price points.
+- PurePulse pricing: $150 deposit + 12-month plan:
+    Starter $20/mo · Growth $50/mo · Premium $75/mo · Business $100/mo
+- [ ] Add "Want it built for you?" upsell card in the vibecodes builder — trigger when users
+      hit friction (e.g. spend >5 min without publishing, or click away from editor)
+- [ ] Add upsell to vibecodes /pricing page below the DIY tiers with PurePulse plan cards
+      and a "Book a Consultation" CTA → links to purepulse.one booking flow
+- [ ] Track builder abandonment → surface done-for-you offer in follow-up email
+- [ ] Consider referral flow: vibecodes captures lead info → routes to PurePulse calendar
+
+
+
 ## High Priority
 - [x] **vibecodes.space — DNS verified**: Network Solutions → Vercel, all three domains show
       Valid Configuration in Vercel dashboard (`*.vibecodes.space`, `vibecodes.space`, `vibe-codes-space.vercel.app`)
